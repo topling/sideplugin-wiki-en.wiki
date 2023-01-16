@@ -75,7 +75,7 @@ First, we need to add our custom HtmlShowExample.cc to the build file, it may be
 
 ### 6. Modify the json file
 
-Find our [Home](https://github.com/topling/rockside/wiki/Home), add a field
+Find our [Home](./Home), add a field
 ```json
 "AnyPlugin": {
     "html-show-example": "HtmlShowExample"
@@ -119,9 +119,9 @@ Run the compiled project, enter
 
 in the browser.
 
-- `html=1`：url 参数，表示将展示内容以表格的形式打印。
+- `html=1`：url parameter, indicating that the displayed content will be printed in the form of a table
 
-For more information on url parameters and HTML display information, see the [documentation](./WebView.md).
+For more information on url parameters and HTML display information, see the [documentation](./WebView).
 
 Now we can see in the browser what we output as a table.
 
