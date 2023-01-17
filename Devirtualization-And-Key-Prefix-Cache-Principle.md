@@ -245,7 +245,7 @@ When comparing fixed prefixes, do not call memcmp, fixed prefixes are 8 bytes, u
 The implementation of HostPrefixCache is also very simple and straightforward:
 ```c++
 inline uint64_t HostPrefixCache(const Slice& ikey) {
-  uint64_t data = 0; // 下面这个 memcpy 调用编译器也优化掉了，__bswap_64 更不必说
+  uint64_t data = 0; // The following memcpy call is also optimized by the compiler, not to mention __bswap_64
   memcpy(&data, ikey.data_, std::min<size_t>(ikey.size_ - 8, 8));
   if (port::kLittleEndian) return __bswap_64(data); else return data;
 }
