@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Online-Change-Options)
+
 # Modify configuration online
 With ToplingDB, configuration parameters can be set in json/yaml, which are fixed during the running of the process and cannot be modified. However, in practical applications, online modification of configuration parameters is a very realistic requirement.
 

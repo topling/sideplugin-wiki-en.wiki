@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Topling-Partner)
+
 # Topling Partner
 
 ## 1. Get access to topling's private repository

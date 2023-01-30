@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/grafana%E5%B1%95%E7%A4%BAtoplingdb%E8%BF%90%E8%A1%8C%E6%8C%87%E6%A0%87-shell%E5%AE%89%E8%A3%85)
+
 - **Do not execute scripts on hosts that already have grafana and prometheus services.**
 - Supported operating system includes centos 8 and Alibaba Cloud ecs system. Other systems have not been tested.
 

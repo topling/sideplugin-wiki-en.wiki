@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/GetRandomInternalKeysAppend)
+
 In the document [Level 1 Sub Compaction](./Level-1-Sub-Compaction), we know that `L0 + L1 -> L1` compact will enable subcompact, but how is subcompact divided?
 
 In RocksDB, subcompact is divided by taking the maximum and minimum keys of each input SST file to obtain an ordered set of keys, and then let each subcompact cover the same number of keys.
@@ -6,7 +8,7 @@ When the number of input SSTs is large, this mechanism can work well, but when t
 
 So, ToplingDB added a function to TableReader:
 ```c++
-  virtual bool GetRandomInteranlKeysAppend(
+  virtual bool GetRandomInternalKeysAppend(
       size_t num, std::vector<std::string>* output) const {
     return false; // indicate not implemented
   }

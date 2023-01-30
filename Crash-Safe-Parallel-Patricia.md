@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Crash-Safe-Parallel-Patricia)
+
 # Refer to the old [Dynamic Patricia Trie](https://github.com/topling/PureOld-TerarkDB/wiki/Dynamic-Patricia-Trie) (the old name of CSPP)
 
 Since Dynamic Patricia Trie has Crash Safe + Parallel nature from the beginning, I renamed it Crash Safe Parallel Patricia(Trie) later.

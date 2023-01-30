@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/grafana%E5%B1%95%E7%A4%BAtoplingdb%E8%BF%90%E8%A1%8C%E6%8C%87%E6%A0%87-%E6%89%8B%E5%8A%A8%E9%85%8D%E7%BD%AE)
+
 **First, read [Grafana displays toplingdb running metrics - configure manually - basis](https://github.com/topling/sideplugin-wiki-en/wiki/Grafana_displays_toplingdb_running_metrics-configure_manually-basis)；**  
 **Need to learn [how to configure grafana dashboard](https://grafana.com/docs/grafana/latest/dashboards/#dashboard-overview)。**
 

@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Level-1-Sub-Compaction)
+
 In RocksDB, there is a configuration item `max_subcompactions`. In Level Compaction Style, `max_subcompactions` takes effect in two situations:
 1. L0 + L1 -> L1 compaction (More precisely, output is not necessarily L1, but input must have L0)
 2. Manual Compaction

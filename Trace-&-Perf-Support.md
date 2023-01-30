@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Trace-&-Perf-Support)
+
 # Samples
 ```bash
 # StartTrace

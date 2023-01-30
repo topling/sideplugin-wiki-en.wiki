@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Motivation-To-Solution)
+
 ## Background
 
 In RocksDB, there are a large number of classes such as `XXXXFactory`, such as `TableFactory`, which is used to realize the plugin of SST files. If users want to change to another SST, they only need to configure a corresponding `TableFactory`, which is actually very flexible.

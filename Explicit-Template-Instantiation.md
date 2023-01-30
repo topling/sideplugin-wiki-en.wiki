@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Explicit-Template-Instantiation)
+
 # template explicit instantiation
 
 ## Background

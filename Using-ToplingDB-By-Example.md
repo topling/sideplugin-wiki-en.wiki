@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Using-ToplingDB-By-Example)
+
 ## Using ToplingDB from scratch
 
 ### Deploy and install ToplingDB

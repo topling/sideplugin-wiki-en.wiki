@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Devirtualization-And-Key-Prefix-Cache-Benchmark)
+
 # Performance measurement of devirtualization and prefix cache
 
 **Devirtualization**: Eliminate virtual function calls, in our optimization, mainly Comparator virtual function calls

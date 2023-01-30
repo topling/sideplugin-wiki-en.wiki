@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Ingest-Predefine-Object)
+
 # Inject predefined objects
 
 We described how to register a custom CompactionFilterFactory with the plugin system in [[CompactionFilterFactory As SidePlugin]], however this is a bit cumbersome in many cases.

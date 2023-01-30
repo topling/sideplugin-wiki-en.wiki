@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Enum-Reflection)
+
 # 1. Overview
 
 In short, reflection in a programming language refers to obtaining information such as the type of the language itself from the runtime. C++ lacks such a mechanism. For the simplest enum type, we may be able to implement an enum with reflection. We have implemented several macros, and the enum defined by the macros automatically has the reflection feature.

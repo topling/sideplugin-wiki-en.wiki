@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Key-Comparator)
+
 ## Background
 
 We know that whether it is the `std::map`, `std::sort` of the standard library, or the `qsort`, `bsearch` ... of the C lib, there is an essential Comparator, which defines the order of the Keys. In general, the default Comparator is "**lexicographic order by byte**", such as the default comparison operation of `std::string`, and `memcmp` of C lib.

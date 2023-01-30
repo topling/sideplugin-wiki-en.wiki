@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/CompactionFilterFactory-As-SidePlugin)
+
 # Background
 
 In slightly more complicated RocksDB applications, the use of CompactionFilter is indispensable. Although the CompactionFilter object can be directly set in Options, we still use CompactionFilterFactory more, because CompactionFilter is often stateful rather than a pure function, so it needs to be dynamic created and maintain its state in a single subcompact.

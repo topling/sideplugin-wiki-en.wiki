@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/AnyPlugin)
+
 ## HTML display of arbitrary content based on AnyPlugin
 
 In order to achieve HTML display of arbitrary content based on AnyPlugin, we need the following steps

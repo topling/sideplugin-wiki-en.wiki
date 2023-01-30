@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Devirtualization-And-Key-Prefix-Cache-Principle)
+
 # Devirtualization and prefix caching
 
 ## 1. Background

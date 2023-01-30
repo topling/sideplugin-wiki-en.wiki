@@ -1,3 +1,5 @@
+### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Variadic-Preproc)
+
 # 1. Introduction
 1. The C language has variadic functions, such as `printf`
 2. C++ 11 introduces variadic templates
