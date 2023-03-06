@@ -1,6 +1,6 @@
 ### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/ToplingZipTable)
 
-## 1. 简介
+## 1. Introduction
 In ToplingZipTable, there are two core concepts: CO-Index and PA-Zip
 
 * CO-Index: That is, Compressed Ordered Index, which maps a Key of type ByteArray to an integer ID, and this ID is used to access the corresponding Value in PA-Zip.
@@ -47,7 +47,7 @@ softZipWorkingMemLimit<br/>hardZipWorkingMemLimit<br/>smallTaskMemory|uint64| 16
 fileWriterBufferSize|int|128K| write buffer size
 fixedLenIndexCacheLeafSize|int|512|For FixedLenKeyIndex, configure the leaf node size of its double array query cache, the larger the leaf node, the smaller the cache, just keep the default
 
-### 2.1. 示例
+### 2.1. Examples
 ToplingZipTable is configured through SidePlugin. In the (yaml) configuration file, an example is as follows:
 ```yaml
 TableFactory:

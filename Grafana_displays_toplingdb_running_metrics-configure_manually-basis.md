@@ -88,7 +88,7 @@ For more details, please refer to the content of the last config.json
         "params": {
           "discard_tickers": [
             "# comment",
-            "// comment: 可以仅指定前缀，必须是以 . 为边界的前缀，例如下面两个必须分别指定",
+            "// comment: You can specify the prefix only, which must be bounded by . For example, the following two must be specified separately",
             "rocksdb.block.cache"
           ],
          "discard_histograms": [
