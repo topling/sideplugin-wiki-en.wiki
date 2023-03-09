@@ -19,7 +19,7 @@ configuration item | type | default | explanation
 localTempDir     | string | /tmp  | Temporary files will be used during the creation of ToplingZipTable SST, here specify the temporary file directory
 enableStatistics | bool   | true  | Whether to perform performance measurement on SST's Get operation
 keyPrefixLen     | int    | 0     | DB systems such as MyRocks use fixed-length prefixes (generally 4) to distinguish different tables or indexes. Different tables or indexes generally have different data characteristics, so different compression schemes should be used
-checksumLevel    | int    | 0     | 0: do not enable checksum<br/>1: enable checksum for metadata only<br/>2: checksum for the entire file<br/>3: separately checksum for each piece of data
+checksumLevel    | int    | 0     | 0: do not enable checksum<br/>1: enable checksum for metadata only<br/>2: separately checksum for each piece of data<br/>3: checksum for the entire file
 warmupLevel      | enum   | kIndex | Warm up files (load into memory) when opening SST<br/>kNone : do not warm up<br/>kIndex: warm up index<br/>kValue: Warm up the entire file (including value content)
 debugLevel       | int    | 0     | mainly for testing
 sampleRatio      | float  | 0.03  | Sampling rate, since Value's global compression requires sampling
@@ -77,3 +77,20 @@ TableFactory:
       minPreadLen: 64
 ```
 For complete configuration, please refer to [lcompact_enterprise.yaml](https://github.com/topling/rockside/blob/master/sample-conf/lcompact_enterprise.yaml#L82-L105)
+
+## 3. Tip: Configure multiple ToplingZipTables
+
+In [DispatcherTable](https://github.com/topling/rockside/wiki#25-dispatchertable), multiple ToplingZipTables can be configured with different compression options, for example:
+
+```yaml
+TableFactory:
+  lightZip:
+    class: ToplingZipTable
+    params:
+      localTempDir: "/dev/shm/tmp"
+      indexNestLevel: 3
+      indexNestScale: 8
+      minDictZipValueSize: 10M
+```
+
+Set minDictZipValueSize to a large value, so that the data whose average length of a single value is less than `10M` will not be compressed, which is suitable for the upper-level data in LSM (such as 2, 3 layers). No compression can not only reduce the CPU consumption in Compact, but also greatly improve the read performance, because it can not only save decompression operation, but also use ZeroCopy to directly return the mmap memory where the value is stored in the SST to the user code.
