@@ -93,4 +93,4 @@ TableFactory:
       minDictZipValueSize: 10M
 ```
 
-Set minDictZipValueSize to a large value, so that the data whose average length of a single value is less than `10M` will not be compressed, which is suitable for the upper-level data in LSM (such as 2, 3 layers). No compression can not only reduce the CPU consumption in Compact, but also greatly improve the read performance, because it can not only save decompression operation, but also use ZeroCopy to directly return the mmap memory where the value is stored in the SST to the user code.
+Set minDictZipValueSize to a large value, so that the data which average length of a single value is less than `10M` will not be compressed, which is suitable for the upper-level data in LSM (such as level 2,3). No compression can not only reduce the CPU consumption in Compact, but also greatly improve the read performance, because it can not only save decompression operation, but also use ZeroCopy to directly return the mmap memory where the value is stored in the SST to the user code.
