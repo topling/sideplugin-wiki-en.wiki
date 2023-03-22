@@ -19,11 +19,15 @@ Therefore, on the one hand, for the sake of simplicity (the not-so-simple soluti
   "dbo": "max_background_compactions=17;delayed_write_rate=15M"
 }
 ```
-
+`cfo` means CFOptions(ColumnFamilyOptions), `dbo` means DBOptions;
 Both cfo and dbo are optional fields. Save the above json as a file mdb-cf-opt.txt. We use the curl command to modify the configuration:
 ```sh
 # When using the -d parameter, curl uses the HTTP POST method by default
 curl -d @mdb-cf-opt.txt "http://somehost:port/db/strings?html=0"
+```
+It can be simply put json body in command line, like this:
+```sh
+curl -d '{"cfo": {"default": "max_write_buffer_number=5"}}' "http://somehost:port/db/strings?html=0"
 ```
 
 ## 1.2. For DB (DB with only one CF), for example:
