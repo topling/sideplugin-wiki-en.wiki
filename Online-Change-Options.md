@@ -14,7 +14,7 @@ Therefore, on the one hand, for the sake of simplicity (the not-so-simple soluti
 ```json
 {
   "cfo": {
-    "default": "max_write_buffer_number=10;level0_stop_writes_trigger=100;"
+    "default": "max_write_buffer_number=10;level0_stop_writes_trigger=100"
   },
   "dbo": "max_background_compactions=17;delayed_write_rate=15M"
 }
@@ -33,12 +33,28 @@ curl -d '{"cfo": {"default": "max_write_buffer_number=5"}}' "http://somehost:por
 ## 1.2. For DB (DB with only one CF), for example:
 Note: This configuration string must be enclosed in **double quotes**, and the corresponding curl command is as follows:
 ```sh
-curl -d '"delayed_write_rate=8M;max_background_compactions=40;"' 'http://somehost:port/db/strings?html=0'
+curl -d '"delayed_write_rate=8M;max_background_compactions=40"' 'http://somehost:port/db/strings?html=0'
 ```
 Because this string is parsed as json, double quotes can be parsed as json string.
 
 ## 1.3. Possible future improvements
 With the current syntax, CFOptions & DBOptions use strings to configure, which also provides an opportunity for us to use ToplingDB's json syntax to modify online in the future: when the json syntax is supported, the current RocksDB string syntax is still valid, which is Compatibility is maintained.
+
+## 1.4. Tips
+
+a. moderate manual compaction
+```
+curl 'http://somehost:port/db/dbname?html=0&compact=default'
+```
+This command has a link on the WebView, which can be triggered by clicking the mouse. It calls the CompactRange function. The disadvantage is that it cannot execute multiple compact jobs concurrently, and the execution is very slow. We have proposed a Feature Request for concurrent execution to upstream RocksDB, but it has not yet been implemented.
+
+b. faster manual compaction
+```
+curl -d '{"cfo": {"default":"max_bytes_for_level_base=1M"}}' 'http://somehost:port/db/dbname?html=0&indent=2'
+```
+Changing `max_bytes_for_level_base` to a small value will trigger automatic compaction, and automatic compaction can fully run the concurrency set by `max_background_compaction`. With the support of distributed compact, the full compact can be completed quickly, and the parameter can be changed back after completion.
+
+It must be understood: Although this method improves concurrency, it increases the amount of calculation. Manual Compact is compacted layer by layer from the top layer to the bottom layer, and this method is to compact all layers at the same time, so that part of the lower layer compact will occur before the upper layer compact , thus a little more workload than Manual Compact.
 
 # 2. Other objects
 Other objects are modified using json syntax
@@ -85,5 +101,5 @@ curl -d '{"capacity":"8G","strict_capacity":true}}' "http://somehost:port/cache/
 ### **Clear objects that are not in use (reference count is 0)**
 ```sh
 # As long as there is EraseUnRefEntries in the json object, its value is ignored
-curl -d '{"EraseUnRefEntries":1}}' "http://somehost:port/cache/lru_cache?html=0"
+curl -d '{"EraseUnRefEntries":1}' "http://somehost:port/cache/lru_cache?html=0"
 ```
