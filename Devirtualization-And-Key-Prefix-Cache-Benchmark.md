@@ -154,7 +154,7 @@ $ ./db_bench -json sideplugin/rockside/sample-conf/db_bench_enterprise.yaml \
 ```
 The db_bench command performs a separate readrandom test, and use_existing_db=true means to use the previously populated data.
 
-@@ in the following flame graph represents an anonymous namespace.
+`@@` in the following flame graph represents an anonymous namespace.
 
 #### **Disable FindFileInRange optimization**
 ```bash
@@ -178,7 +178,7 @@ readrandom: 1.009 micros/op 991406 ops/sec 100.867 seconds 100000000 operations;
 flame graph ([View individually, down to each function](image/db_bench-rand-read-key_size_8-z-5.svg))
 ![image](image/db_bench-rand-read-key_size_8-z-5.svg)
 
-#### **explanation **
+#### **explanation**
 On average, the time-consuming of the optimized version of FindFileInRange is only 65% ​​of the original version, and, according to the flame graph, we can calculate the performance improvement of FindFileInRange itself.
 > Because the time consumption of other parts except FindFileInRange is an invariant in the two tests, we divide the time consumption of FindFileInRange by the time consumption of other parts, which is the relative time consumption value of FindFileInRange. This relative time-consuming value can be directly compared. In the end, we calculated that the performance improvement of FindFileInRange itself is 4.25 times. This calculation process is roughly at the level of mathematics application problems in the fifth grade of elementary school.
 
