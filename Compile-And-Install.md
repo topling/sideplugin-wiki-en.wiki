@@ -24,7 +24,7 @@ ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts # silent git
 make -j`nproc` DEBUG_LEVEL=0 shared_lib
 sudo make DEBUG_LEVEL=0 install-shared
 ```
-The default installation path is' /usr/local ', if you want to install elsewhere, specify 'PREFIX=somepath', e.g
+The default installation path is `/usr/local`, if you want to install elsewhere, specify `PREFIX=somepath`
 ```bash
 sudo make install-shared DEBUG_LEVEL=0 PREFIX=/opt
 ```
