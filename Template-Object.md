@@ -1,3 +1,5 @@
+## [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Template-Object)
+
 ## （一）background
 Many times we will define multiple DB, multiple CF(ColumnFamily), and these DB/CF options are much the same, are written repeatedly in json/yaml, will be very verbose, and it is likely to cause inconsistencies due to negligence.
 
