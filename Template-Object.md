@@ -1,13 +1,13 @@
 ## [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Template-Object)
 
-## （一）background
+## 1. background
 Many times we will define multiple DB, multiple CF(ColumnFamily), and these DB/CF options are much the same, are written repeatedly in json/yaml, will be very verbose, and it is likely to cause inconsistencies due to negligence.
 
 With RocksDB, such duplication can be resolved by extracting common code.
 
 So, in the SidePlugin configuration, we added a new feature that allows you to define the template parameter, define the common configuration in the template, and then define the different configuration items separately.
 
-## （二）template parameter
+## 2. template parameter
 The template parameter is currently supported by Options, DBOptions, ColumnFamilyOptions, and DcompactEtcd, as examples:
 ```yaml
 DBOptions:
@@ -25,7 +25,7 @@ DBOptions:
     max_level1_subcompactions: 3 # override this param
 ```
 
-## （三）Work with predefined objects
+## 3. Work with predefined objects
 
 In [[Ingest Predefine Object]], user code can inject Options and other objects created with code via 'SidePluginRepo::Put', but in this case, the entire object needs to be fully configured by user code. For example, the compaction_filter/merge_operator object in CFOptions needs to be set by the user in advance. Once injected, this object can no longer be changed, which significantly limits flexibility.
 
@@ -76,7 +76,7 @@ databases:
   // now CFOptions objects have been initialized with "template_cfo"
   // and modified by their "params"
 ```
-## （四）Documents
+## 4. Documents
 * [[Dynamic Create Drop ColumnFamily]]
 * [[Ingest Predefine Object]]
 * [[SidePlugin Java Binding]]
