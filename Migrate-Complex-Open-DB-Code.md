@@ -43,7 +43,7 @@ class SidePluginRepo { // Omit unrelated members
 }
 ```
 
-## 3. Usage method
+## 3. how to use
 ### 3.1. C++ demo
 ```c++
 // begin new code 1
