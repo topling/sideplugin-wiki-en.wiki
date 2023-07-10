@@ -34,7 +34,7 @@ sudo make install-shared DEBUG_LEVEL=0 PREFIX=/opt
 ### 3.1. Special notes
 User programs should prefer to dynamically link to ToplingDB. [101](101)
 
-Dynamic libraries are compiled and installed with [dcompact_worker](https://github.com/topling/topling-dcompact/blob/main/README-zh_CN.md) installed in `/$PREFIX/bin`.
+Dynamic libraries are compiled and installed with [dcompact_worker](https://github.com/topling/topling-dcompact/blob/main/README.md) installed in `/$PREFIX/bin`.
 
 ### 3.2. DEBUG_LEVEL
 DEBUG_LEVEL=? | complier| library name | link
