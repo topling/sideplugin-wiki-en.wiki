@@ -6,7 +6,7 @@ Currently, topling-rocks is a private repository that requires access. Users who
 
 ## 1. Installing dependencies
 ```bash
-sudo yum config-manager --set-enabled powertools # 有些 linux 发行版不需要此行
+sudo yum config-manager --set-enabled powertools # Some linux distributions do not require this line
 sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
     libaio-devel cmake nfs-utils openssl-devel ncurses-devel libtirpc-devel \
     rpcgen bison libudev-devel
