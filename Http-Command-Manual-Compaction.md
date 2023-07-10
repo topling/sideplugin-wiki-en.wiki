@@ -1,3 +1,5 @@
+## [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Http-Command-Manual-Compaction)
+
 ## 1. Command Overview
 ```
 curl 'http://somehost:port/db/dbname?html=0&compact=default'
