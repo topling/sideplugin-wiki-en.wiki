@@ -1,11 +1,11 @@
 ## [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Migrate-Complex-Open-DB-Code)
 
-## （一）background
+## 1. background
 In many scenarios, with RocksDB's legacy code, the Open DB code is very complex, and there may even be a framework for managing DB/ColumnFamily (e.g., flink's rocksdb state backend).
 
 Migrating such a project to ToplingDB and using SidePluginRepo to configure and manage DB/ColumnFamily objects would require a lot of changes, so we designed a new scenario to reduce the cost of this code migration.
 
-## （二）Inject the open DB into SidePluginRepo
+## 2. Inject the open DB into SidePluginRepo
 This feature was initially supported in SidePluginRepo a long time ago, but at first it was considered to be a minor feature without much design consideration, and now we have refined and tested it.
 ### 2.1. Primary interface（ C++ ）
 ```c++
@@ -43,7 +43,7 @@ class SidePluginRepo { // Omit unrelated members
 }
 ```
 
-## （三）Usage method
+## 3. Usage method
 ### 3.1. C++ demo
 ```c++
 // begin new code 1
