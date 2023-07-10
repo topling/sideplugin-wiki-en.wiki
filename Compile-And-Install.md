@@ -1,3 +1,5 @@
+## [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Compile-And-Install)
+
 # Build and install ToplingDB
 Currently, topling-rocks is a private repository that requires access. Users who do not have access to the repository will compile ToplingDB as the community version. The community edition has the same features as the enterprise edition except that it cannot create the SST of the ToplingZipTable. The community edition can also read the SST of the ToplingZipTable.
 > contact at topling.cn to get ToplingDB for Enterprise
