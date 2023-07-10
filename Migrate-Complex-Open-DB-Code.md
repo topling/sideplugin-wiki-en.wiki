@@ -150,4 +150,3 @@ repo.closeAllDB(); // new code 3, close
 
 ```
 Java code, as usual, two importAutoFile, according to the specific circumstances, can be reduced to one, basically see in Java code coverage in the json/yaml configuration items with the same (DBOptions/ColumnFamilyOptions member), Again, use json/yaml to override the configuration item with the same name set in the Java code. The general principle is: the back covers the front.
-## 【完】
