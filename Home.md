@@ -4,6 +4,8 @@
 
 For the design motivation of ToplingDB SidePlugin, please refer to [Motivation To Solution](https://github.com/topling/rockside/wiki/Motivation-To-Solution).
 
+[Compile-And-Install](https://github.com/topling/sideplugin-wiki-en/wiki/Compile-And-Install)
+
 Migrate existing code using RocksDB to ToplingDB, please refer to [Using ToplingDB from Scratch](https://github.com/topling/rockside/wiki/101).
 
 ## 1. Overview
@@ -24,6 +26,8 @@ The ToplingDB SidePlugin configuration system defines configuration items in jso
 The root configuration objects of ToplingDB/RocksDB are DBOptions and ColumnFamilyOptions. Additional Options objects are a combination of DBOptions and ColumnFamilyOptions (CFOptions for short) (inherited from the latter two).
 
 DBOptions and CFOptions contain secondary configuration objects, and some secondary objects further contain tertiary configuration objects. All these objects are defined as sub-objects of the first-level json object named after its base class name in json. In addition, there are several other special first-level json objects (http, setenv, databases, open) in json. You can refer to other json objects in json objects, and these references will be converted into reference relationships between C++ objects.
+
+DBOptions and CFOptions also support template to specify a DBOptions/CFOptions object as a template, which is copied from the template and then modified.
 
 ### 2.1 json configure
 ```json
