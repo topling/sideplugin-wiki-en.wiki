@@ -1,6 +1,6 @@
 ### [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/Dynamic-Create-Drop-ColumnFamily)
 
-## 1、Background
+## 1. Background
 All along, `SidePlugin` does not support the dynamic creation of ColumnFamily，which is mainly due to performance considerations.There are few application scenarios for the dynamic creation of ColumnFamily，but it will incur some performance overhead. For example, MyRocks deals with this issue by using object-level TLS to improve the performance issues it causes.
 
 In MyTopling, we eliminated this problem by completely disabling the dynamic creation of ColumnFamily.
@@ -12,7 +12,7 @@ make DEBUG_LEVEL=0 # must clean to delete old *.o files
 make -j`nproc` EXTRA_CXXFLAGS='-DROCKSDB_DYNAMIC_CREATE_CF' rocksdbjava DEBUG_LEVEL=0
 ```
 
-## 2、dynamically creating ColumnFamily
+## 2. dynamically creating ColumnFamily
 We added this feature in 2023-06-08, which was originally only declared interfaces, but is now fully implemented:
 ### 2.1. C++
 ```c++
@@ -44,7 +44,7 @@ ToplingDB uses SidePlugin for configuration management. If DB::CreateColumnFamil
 * You can't see it on the WebView
 * Various meta-objects and configuration parameters are also out of SidePlugin's control
 
-## 3、Open the undefined ColumnFamily
+## 3. Open the undefined ColumnFamily
 The json/yaml file may have only the most basic CF defined, or no CF defined at all, and then dynamically create a lot of CFS on the fly, but the next time you Open DB, you have to specify all of them, which is almost impossible to do.
 
 To solve this problem, we added a new parameter to json/yaml `dyna_cf_opt`([Complete configuration](https://github.com/topling/rockside/blob/master/sample-conf/db_bench_enterprise.yaml))：
