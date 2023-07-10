@@ -1,3 +1,5 @@
+## [[中文版 (Chinese)]](https://github.com/topling/rockside/wiki/SidePlugin-Java-Binding)
+
 ## SidePlugin Java Binding requires minimal effort
 
 SidePlugin's Java Binding only needs to bind `SidePluginRepo`, and only needs to bind very few methods (only the declarations are listed here):
