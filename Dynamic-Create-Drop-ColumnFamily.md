@@ -5,7 +5,7 @@ All along, `SidePlugin` does not support the dynamic creation of ColumnFamily，
 
 In MyTopling, we eliminated this problem by completely disabling the dynamic creation of ColumnFamily.
 
-### Attention：
+### Notes：
 **ToplingDB disables the dynamic creation of ColumnFamily by default.** To enable it:
 ```bash
 make DEBUG_LEVEL=0 # must clean to delete old *.o files
