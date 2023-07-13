@@ -4,7 +4,7 @@
 
 ## 1. Get access to topling's private repository
 
-Contact [topling](https://topling.cn) staff and tell us your github account number, we will add you to our github repository, so that you have access to topling github **private repository**.
+Contact [topling](https://topling.cn) (contact (at) topling.cn) and tell us your github account number, we will add you to our github repository, so that you have access to topling github **private repository**.
 
 You need to add the public key (~/.ssh/id_rsa.pub) to your github account, so that you can directly clone topling github's **private repository** without a password.
 
