@@ -20,4 +20,4 @@ Refer to [Steps of compiling and running ToplingDB db_bench](https://github.com/
 
 github repository | wiki documentation
 ------------|---------------
-[topling-rocks](https://github.com/topling/rockside/wiki/ToplingZipTable)|[[ToplingZipTable]], Now [ToplingZipTableReader](https://github.com/topling/topling-zip_table_reader) is open source, ToplingZipTableBuilder is not open source]
+[topling-rocks](https://github.com/topling/rockside/wiki/ToplingZipTable)|[[ToplingZipTable]], Now [ToplingZipTableReader](https://github.com/topling/topling-zip_table_reader) is open source, <br>ToplingZipTableBuilder is not open source]
