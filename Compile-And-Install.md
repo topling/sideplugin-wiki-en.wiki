@@ -7,9 +7,9 @@ Currently, topling-rocks is a private repository that requires access. Users who
 ## 1. Installing dependencies
 ```bash
 sudo yum config-manager --set-enabled powertools # Some linux distributions do not require this line
-sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
-    libaio-devel cmake nfs-utils openssl-devel ncurses-devel libtirpc-devel \
-    rpcgen bison libudev-devel
+sudo yum -y epel-release centos-release-scl
+sudo yum -y install git libaio-devel gcc-c++ gflags-devel zlib-devel bzip2-devel libcurl-devel liburing-devel
+#sudo apt-get update -y && sudo apt-get install -y libjemalloc-dev libaio-dev libgflags-dev zlib1g-dev libbz2-dev libcurl4-gnutls-dev liburing-dev libsnappy-dev libbz2-dev liblz4-dev libzstd-dev
 ```
 You can download one of our pre-compiled [dynamic](https://topling-tools.oss-cn-qingdao.aliyuncs.com/toplingdb/toplingdb-shared-community-gcc12.1-haswell-rhel8.tar.gz) or [static](https://topling-tools.oss-cn-qingdao.aliyuncs.com/toplingdb/toplingdb-static-community-gcc12.1-haswell-rhel8.tar.gz) libraries, or compile it yourself:
 
