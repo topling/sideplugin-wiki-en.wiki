@@ -219,13 +219,13 @@ Users can also extend and define their own Open, for example: MyCustomDB::Open.
     }
   }
 ```
-As the name implies, DispatcherTable is used for actual Table (SST) distribution and scheduling. For users, the most critical thing is `level_writers`: use the corresponding Table at the corresponding level.
+As the name implies, DispatcherTable is used for actual Table (SST) dispatching and scheduling. For users, the most critical thing is `level_writers`: use the corresponding Table at the corresponding level.
 
 default is used as a fallback when level < 0 (level is a member of TableBuilderOptions), or when `level_writer` fails to create a builder.
 
 readers are used to define the mapping from `class_name` to varname, because in the internal implementation, loading Table is realized through `DispatcherTable::NewTableReader`. As a dispather, it is natural to know what kind of Table is loaded, which is distinguished by TableMagicNumber. It is statically determined at compile time, but TableFactory is created at runtime, and each specific TableFactory class can have multiple (params different) objects, so we need to specify which TableFactory object the corresponding TableFactory class uses to load here .
 
-In this DispatcherTable definition, L0~L2 use fast, and L3~L6 use zip.
+In this DispatcherTable definition, L0\~L2 use fast, and L3\~L6 use zip.
 
 ## 3. Yaml file
 
