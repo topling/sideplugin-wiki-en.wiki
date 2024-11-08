@@ -227,6 +227,19 @@ readers are used to define the mapping from `class_name` to varname, because in 
 
 In this DispatcherTable definition, L0\~L2 use fast, and L3\~L6 use zip.
 
+#### DispatcherTable other config
+wamp(write amplification) of ToplingDB is measured by decompressed data size, DispatcherTable will check compaction for conditions for reject or approve, there are similar mechanics for trivial move, a trivial move will be rejected if conditions does not met.
+
+config name                          | type  | default | description
+-------------------------------------|-------|-------|--------
+measure_builder_stats                | bool  | false | measure and show on html
+always_compact_max_bytes             | uint  | 64 MiB| always compact when input size is smaller
+auto_compaction_max_wamp             | float |  1e9  | max wamp for auto compaction
+mark_for_compaction_max_wamp         | float |  1e9  | max wamp for compactions triggered by `NeedCompact`
+allow_trivial_move                   | bool  | true  | if true, continue to check for more conditions
+trivial_move_always_max_output_level |  int  |   0   | allow trivial move when output level <=
+trivial_move_max_file_size_multiplier| float |  4.0  | allow trivial move when average input file size multiplier'ed is smaller than output level target file size
+
 ## 3. Yaml file
 
 Users who are familiar with Kubernetes may prefer Yaml. As a configuration file, Yaml is more readable, and the ToplingDB configuration system also supports Yaml.
