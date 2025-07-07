@@ -19,7 +19,7 @@ The ToplingDB SidePlugin configuration system defines configuration items in jso
 1. Visualization: Display the internal state of the engine through [Web Service](https://github.com/topling/rockside/wiki/WebView) ([off-site documentation](https://topling.cn/todis-monitor/))
    - Monitoring: [export engine metrics to Prometheus](https://github.com/topling/rockside/wiki/grafana%E5%B1%95%E7%A4%BAtoplingdb%E8%BF%90%E8%A1%8C%E6%8C%87%E6%A0%87-%E6%89%8B%E5%8A%A8%E9%85%8D%E7%BD%AE-%E5%9F%BA%E7%A1%80) through [Web Service](https://github.com/topling/rockside/wiki/WebView), and then use Grafana to visualize them
 1. [Modify configuration online](https://github.com/topling/rockside/wiki/Online-Change-Options) using REST API through Web Service
-1. Simplify multilingual Binding (only need bind conf object)
+1. Simplify multilingual Binding (only need bind conf object), see [java](https://github.com/topling/sideplugin-wiki-en/wiki/SidePlugin-Java-Binding) & [rust](https://github.com/topling/rust-toplingdb) bindings
 
 ## 2. Detailed introduction
 
