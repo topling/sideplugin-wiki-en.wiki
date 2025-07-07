@@ -4,7 +4,7 @@
 
 **Devirtualization**: Eliminate virtual function calls, in our optimization, mainly Comparator virtual function calls
 
-**Prefix cache**: Extract the fixed-length (8-byte) prefix from the Key, put it into an independent array, and perform a binary search on the array by integer
+**Prefix cache**: Extract the fixed-length (8-byte) prefix from the Key, put it into an dedicated uint64 array and perform a binary search
 
 For more information, please refer to [[Devirtualization And Key Prefix Cache Principle]]
 
