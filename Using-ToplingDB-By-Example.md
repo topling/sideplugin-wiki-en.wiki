@@ -2,6 +2,8 @@
 
 ## Using ToplingDB from scratch
 
+> To evaluate ToplingDB's performance improvements quickly without changing application code, start with [Easy Migrate](https://github.com/topling/sideplugin-wiki-en/wiki/Easy-Migrate-Without-Code-Change). It requires only one environment variable.
+
 ### Deploy and install ToplingDB
 
 0. server environment

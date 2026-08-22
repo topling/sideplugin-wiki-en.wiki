@@ -5,6 +5,8 @@ In many scenarios, with RocksDB's legacy code, the Open DB code is very complex,
 
 Migrating such a project to ToplingDB and using SidePluginRepo to configure and manage DB/ColumnFamily objects would require a lot of changes, so we designed a new scenario to reduce the cost of this code migration.
 
+If the immediate goal is a zero-code-change migration, consider [Easy Migrate](https://github.com/topling/sideplugin-wiki-en/wiki/Easy-Migrate-Without-Code-Change): point one environment variable at a JSON/YAML file. The linked guide explains the available ToplingDB features and how to select DBOptions/CFOptions by database path.
+
 ## 2. Inject the open DB into SidePluginRepo
 This feature was initially supported in SidePluginRepo a long time ago, but at first it was considered to be a minor feature without much design consideration, and now we have refined and tested it.
 ### 2.1. Primary interface（ C++ ）

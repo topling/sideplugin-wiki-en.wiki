@@ -2,7 +2,7 @@
 
 # Overview
 
-Yaml is generally considered to be a superset of json. Compared with json, yaml is more suitable for configuration files.
+Yaml is generally considered to be a superset of json. Compared with json, yaml is more suitable for configuration files. Easy Migrate uses the same JSON/YAML format; see [Easy Migration to ToplingDB](https://github.com/topling/sideplugin-wiki-en/wiki/Easy-Migrate-Without-Code-Change).
 
 # Yaml in ToplingDB
 

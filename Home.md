@@ -6,7 +6,7 @@ For the design motivation of ToplingDB SidePlugin, please refer to [Motivation T
 
 [Compile-And-Install](https://github.com/topling/sideplugin-wiki-en/wiki/Compile-And-Install)
 
-Migrate existing code using RocksDB to ToplingDB, please refer to [Using ToplingDB from Scratch](https://github.com/topling/rockside/wiki/101).
+To migrate existing RocksDB code to ToplingDB, see [Using ToplingDB from Scratch](https://github.com/topling/sideplugin-wiki-en/wiki/101). If you do not want to change any application code, use [Easy Migrate](https://github.com/topling/sideplugin-wiki-en/wiki/Easy-Migrate-Without-Code-Change) by setting `TOPLINGDB_EASY_MIGRATE_CONF`.
 
 ## 1. Overview
 
