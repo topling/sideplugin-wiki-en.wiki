@@ -2,22 +2,41 @@
 
 # Topling Partner
 
-## 1. Get access to topling's private repository
+## 1. Access to private component source
 
-Contact [topling](https://topling.cn) (contact (at) topling.cn) and tell us your github account number, we will add you to our github repository, so that you have access to topling github **private repository**.
+For the enterprise edition and access to private component source, contact [Topling](https://topling.cn) (contact (at) topling.cn) with your GitHub account. Topling will confirm access to the relevant repositories.
 
-You need to add the public key (~/.ssh/id_rsa.pub) to your github account, so that you can directly clone topling github's **private repository** without a password.
+To access an authorized repository over SSH, configure an SSH public key in your GitHub account. The current Makefile defaults to `git@github.com:rockeet/topling-rocks` for `topling-rocks`, but uses HTTPS for `cspp-memtable`; not all component repositories use SSH.
 
-[ToplingDB](https://github.com/topling/toplingdb) will automatically clone topling github's private repository in the Makefile (it uses the git@ protocol, so as long as you have access rights, adding the public key to your github account is the most convenient way).
+## 2. Get and compile ToplingDB
 
-## 2. Get & compile ToplingDB
+See [Compile and Install](Compile-And-Install) and the [ToplingDB Quick Start](https://github.com/topling/toplingdb#quick-start).
 
-Most private repositories are automatically cloned through ToplingDB's Makefile, so corresponding access permissions are required. If there is no permission, the automatic clone will fail, and the module will be ignored. ToplingDB will still compile successfully, but the compiled product (librocksdb.so) will not Contains the corresponding components. ——This is also a unique advantage of the SidePlugin system.
+The current build enables `WITH_TOPLING_ROCKS=1` and `WITH_CSPP_MEMTABLE=1` by default. When the corresponding private source is unavailable, the Makefile also provides rules to download precompiled trial objects:
 
-Refer to [Steps of compiling and running ToplingDB db_bench](https://github.com/topling/toplingdb#run-db_bench).
+- ToplingZipTable Builder: `top_zip_table_builder.o`.
+- CSPP MemTable: `cspp_memtable.o`.
 
-# 3. Private repository currently open to Partners
+Lack of private repository access therefore does not necessarily mean that these components are absent from the build. Nor can the difference between community and enterprise builds be reduced to “cannot create ToplingZipTable SST files.” The trial objects must be available for download and match the build configuration.
 
-github repository | wiki documentation
-------------|---------------
-[topling-rocks](https://github.com/topling/rockside/wiki/ToplingZipTable)|[[ToplingZipTable]], Now [ToplingZipTableReader](https://github.com/topling/topling-zip_table_reader) is open source, <br>ToplingZipTableBuilder is not open source]
+To explicitly disable both components, pass these arguments to both the build and installation commands:
+
+```bash
+WITH_TOPLING_ROCKS=0 WITH_CSPP_MEMTABLE=0
+```
+
+These are `make` arguments, not a standalone command. Disabling Topling Rocks requires disabling CSPP MemTable as well. Conversely, CSPP MemTable can be disabled while keeping Topling Rocks enabled.
+
+## 3. Related components
+
+| Repository | Purpose |
+|---|---|
+| [topling-rocks](https://github.com/rockeet/topling-rocks) | Private [ToplingZipTable](ToplingZipTable) Builder implementation |
+| [cspp-memtable](https://github.com/topling/cspp-memtable) | Private [CSPP MemTable](ToplingCSPPMemTab) implementation |
+| [topling-zip_table_reader](https://github.com/topling/topling-zip_table_reader) | Open-source ToplingZipTable Reader |
+
+The Reader can read existing ToplingZipTable SST files. Creating SST files in this format requires linking the Builder implementation, either built from private source or supplied as a precompiled trial object.
+
+ToplingZipTable is normally configured inside DispatcherTable. Without a linked Builder, ToplingZipTableFactory's `NewTableBuilder` returns a null pointer, and DispatcherTable uses the configured `default` TableFactory instead. That default factory must support creating SST files.
+
+These build rules are implemented in ToplingDB's [Makefile](https://github.com/topling/toplingdb/blob/memtable_as_log_index/Makefile). Contact Topling for source access and enterprise usage.

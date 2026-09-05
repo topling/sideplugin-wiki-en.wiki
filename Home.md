@@ -25,7 +25,7 @@ The ToplingDB SidePlugin configuration system defines configuration items in jso
 
 The root configuration objects of ToplingDB/RocksDB are DBOptions and ColumnFamilyOptions. Additional Options objects are a combination of DBOptions and ColumnFamilyOptions (CFOptions for short) (inherited from the latter two).
 
-DBOptions and CFOptions contain secondary configuration objects, and some secondary objects further contain tertiary configuration objects. All these objects are defined as sub-objects of the first-level json object named after its base class name in json. In addition, there are several other special first-level json objects (http, setenv, databases, open) in json. You can refer to other json objects in json objects, and these references will be converted into reference relationships between C++ objects.
+DBOptions and CFOptions contain secondary configuration objects, and some secondary objects further contain tertiary configuration objects. All these objects are defined as sub-objects of the first-level json object named after its base class name in json. In addition, there are several other special first-level json objects (http, setenv, permissions, databases, open) in json. You can refer to other json objects in json objects, and these references will be converted into reference relationships between C++ objects.
 
 DBOptions and CFOptions also support template to specify a DBOptions/CFOptions object as a template, which is copied from the template and then modified.
 
@@ -173,7 +173,7 @@ Although we can define multiple databases in json, in many cases, we will only o
 
 ### 2.3 General objects
 
-Among the first-level objects of json, except for the above four special objects, the others are general objects. The name of each level-one general object is the class name of the base class of such objects in ToplingDB/RocksDB. For example, "Cache", "Statistics", "TableFactory" in the example, these first-level objects themselves are equivalent to a container, and each sub-object defines a real C++ object. Each such "container" is equivalent to a namespace, and there can be objects with the same name under different namespaces.
+Among the first-level objects of json, except for the above five special objects, the others are general objects. The name of each level-one general object is the class name of the base class of such objects in ToplingDB/RocksDB. For example, "Cache", "Statistics", "TableFactory" in the example, these first-level objects themselves are equivalent to a container, and each sub-object defines a real C++ object. Each such "container" is equivalent to a namespace, and there can be objects with the same name under different namespaces.
 
 The C++ object corresponding to the json object contains the class name and parameters, expressed by "class" and "params" respectively. Careful users can find that the json object named "stat" is the string "default", which is for simplification. For a class without parameters, you can directly use the string of its class name to define (here "default" is The registered class name of stat, the corresponding C++ class is StatisticsImpl), of course, this kind of object can also be defined by a complete and regular json object containing "class" and "params".
 
@@ -246,9 +246,9 @@ Users who are familiar with Kubernetes may prefer Yaml. As a configuration file,
 
 ## 4. Several actual configuration files
 
-The Enterprise Edition includes ToplingZipTable, which is based on the SST searchable memory compression algorithm. Using multi-instance shared distributed Compact clusters can reduce costs and increase efficiency through scale effects.
+ToplingZipTable is based on SST searchable memory compression. Using multi-instance shared distributed Compact clusters can reduce costs and increase efficiency through scale effects.
 
-The Community Edition does not include ToplingZipTable, otherwise the Enterprise Edition is identical to the Community Edition.
+The sample configurations below exercise the available SidePlugin integrations. Which optional component is compiled is controlled by the ToplingDB build configuration (for example, `WITH_TOPLING_ROCKS` and `WITH_CSPP_MEMTABLE`); do not infer component availability from a sample filename.
 
 Json | Yaml | explanation
 -----|------|-----

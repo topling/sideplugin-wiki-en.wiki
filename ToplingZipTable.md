@@ -19,7 +19,7 @@ configuration item | type | default | explanation
 localTempDir     | string | /tmp  | Temporary files will be used during the creation of ToplingZipTable SST, here specify the temporary file directory
 enableStatistics | bool   | true  | Whether to perform performance measurement on SST's Get operation
 keyPrefixLen     | int    | 0     | DB systems such as MyRocks use fixed-length prefixes (generally 4) to distinguish different tables or indexes. Different tables or indexes generally have different data characteristics, so different compression schemes should be used
-checksumLevel    | int    | 0     | 0: do not enable checksum<br/>1: enable checksum for metadata only<br/>2: separately checksum for each piece of data<br/>3: checksum for the entire file
+checksumLevel    | int    | 1     | 0: do not enable checksum<br/>1: enable checksum for metadata only<br/>2: separately checksum for each piece of data<br/>3: checksum for the entire file
 warmupLevel      | enum   | kIndex | Warm up files (load into memory) when opening SST<br/>kNone : do not warm up<br/>kIndex: warm up index<br/>kValue: Warm up the entire file (including value content)
 debugLevel       | int    | 0     | mainly for testing
 sampleRatio      | float  | 0.03  | Sampling rate, since Value's global compression requires sampling
@@ -39,7 +39,7 @@ bytesPerBatch      | int  | 256K  | When compressing Value, each Task in the Pip
 recordsPerBatch    | int  | 500   | When compressing Value, the upper limit of the number of all values ​​in a single batch
 entropyAlgo        | enum | kNoEntropy | Use the global dictionary to compress the Value and then use entropy encoding to compress it again. The compression benefit of entropy encoding is small, but the decompression/reading overhead is very high, so it is disabled by default, and it is not recommended to enable it. Other optional values: kHuffman, kFSE
 offsetArrayBlockUnits |int| 0     | The positioning of the variable-length Value is realized through the Offset array, and the length is calculated through the difference between adjacent Offsets. This array can be compressed using PForDelta. This option is used to configure the number of elements in each PForDelta compression block. 0 means no compression; for compression, 128 is preferred, and it can also be set to 64, and cannot be set to other values
-minDictZipValueSize| int  | 30    | When the average value length is less than this value, no compression
+minDictZipValueSize| int  | 15    | When the average value length is less than this value, no compression
 keyRankCacheRatio  | float | 0    | Used to speed up ApproximateOffsetOf, set to 0 means disabled, non-zero means Cache from the overall sampling rate
 acceptCompressionRatio | float | 0.8 | <sup>After compression</sup>/<sub>before compression</sub>, when the compression ratio of the Value represented is too poor, the compression is abandoned
 nltAcceptCompressionRatio | float | 0.4 | When the compression ratio of NestLoudsTrie is too poor, give up using this index and use other types of indexes instead

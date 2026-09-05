@@ -5,7 +5,7 @@
 In order to achieve HTML display of arbitrary content based on AnyPlugin, we need the following steps
 1. create a new .cc/.cpp/.cxx file (at your desired location);
 1. define a class deriving from AnyPlugin;
-1. implement the two pure virtual functions of AnyPlugin in the derived class;
+1. implement the three pure virtual functions of AnyPlugin in the derived class;
 1. register plugin;
 1. rebuild the project;
 1. modify the json file;
@@ -22,17 +22,18 @@ Load the header file we will use `#include "topling/side_plugin_factory.h"`.
 
 ### 2. Define a class deriving from AnyPlugin
 
-AnyPlugin is a pure abstract class, including two functions, Update and ToSring, which need to be implemented by derived classes.
+AnyPlugin is a pure abstract class; derived classes must implement `Name`, `Update`, and `ToString`.
 
-First, we define an AnyPlugin-derived class HtmlShowExample, and implement its two pure virtual functions as follows:
+First, we define an AnyPlugin-derived class HtmlShowExample, and implement its three pure virtual functions as follows:
 ```cpp
 #include "topling/side_plugin_factory.h"
 
 namespace rocksdb {
 class HtmlShowExample : public AnyPlugin {
 public:
-  void Update(const json&, const SidePluginRepo&) {}
-  std::string ToString(const json& dump_options, const SidePluginRepo&) const {}
+  const char* Name() const override { return "HtmlShowExample"; }
+  void Update(const json&, const json&, const SidePluginRepo&) override {}
+  std::string ToString(const json&, const SidePluginRepo&) const override { return {}; }
 };
 
 } // namespace rocksdb
@@ -40,10 +41,10 @@ public:
 
 **Note**
 
-- When we implement HTML display, the Update function will not be used, but it still needs to be defined and left empty.
+- When we implement HTML display, the Update function will not be used, but it still needs to be defined and can be left empty.
 - In the ToString function, we only need to pass in its first parameter dump_options, but we don't have to do anything with this parameter.
 
-### 3. Implement the two pure virtual functions of AnyPlugin in the derived class
+### 3. Customize ToString in the derived class
 
 The Update function will not be used here, so it is defined as empty and we will ignore it. Let’s talk about the ToString function below.
 The return value of the ToString function is of std::string type, and the returned string will be printed in the browser without distinction.

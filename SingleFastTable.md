@@ -16,3 +16,5 @@ SingleFastTable is configured through SidePlugin. In the (yaml) configuration fi
     class: SingleFastTable
     params: # Even with the full configuration syntax, params can be omitted
 ```
+
+The `minPreadLevel` factory option defaults to `2`.

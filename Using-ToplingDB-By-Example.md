@@ -60,19 +60,18 @@
     - Compile and install the dynamic library:
 
       ```bash
-      make shared_lib
-      sudo make install
+      make shared_lib DEBUG_LEVEL=0
+      sudo make install-dev-shared DEBUG_LEVEL=0 UPDATE_REPO=0
       ```
 
     - Set environment variables:
 
-      In addition to librocksdb.so, we will also use dynamic libraries such as libterark-zbs-r.so compiled by [topling-zip](https://github.com/topling/topling-zip). In the make process just now, topling-zip has been cloned to the `toplingdb/sideplugin` directory, and the dynamic library it compiles is located at `topling-zip/build/Linux-x86_64-g++-8.4-bmi2-1/lib_shared`.
+      Current source builds incorporate the Topling core object files directly into `librocksdb.so`; no separate runtime path for `libterark-*.so` is needed. The commands above install under `/usr/local` by default. If `/usr/local/lib` is not already in the dynamic linker's search path, you can configure it as follows.
 
-      Open the file `~/.bashrc` and add the following two lines at the end of the file:
+      Open the file `~/.bashrc` and add the following line at the end of the file:
       
       ```bash
-      export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
-      export LD_LIBRARY_PATH=~/toplingdb/sideplugin/topling-zip/build/Linux-x86_64-g++-8.4-bmi2-1/lib_shared:$LD_LIBRARY_PATH
+      export LD_LIBRARY_PATH="/usr/local/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
       ```
       
       After saving, execute the following command to update our settings:
@@ -81,7 +80,7 @@
       source ~/.bashrc
       ```
       
-      It should be noted that the directory name `Linux-x86_64-g++-8.4-bmi2-1` is automatically named according to the compilation environment. If your compilation environment is different from the environment of this article, you need to check the specific directory by yourself and adjust the environment variable path set before.
+      If you install with a different `PREFIX`, adjust the library directory accordingly. The environment listed at the start of this article is the historical demonstration environment; older versions and precompiled releases must use the dependencies of their respective versions.
 
 ### Open the database through the configuration file
 
@@ -106,7 +105,7 @@ In all the examples in this article, we place the database under the path `/home
    "path": "/home/topling/db/db_mcf"
    ```
 
-   For more information on configuration files, see [Introduction to the configuration system](https://github.com/topling/rockside/wiki/Configuration-File).
+   For more information on configuration files, see [Yaml File](https://github.com/topling/sideplugin-wiki-en/wiki/Yaml-File).
 
 1. Create .cc/.cpp/.cxx files that manipulate the database
    
@@ -401,7 +400,7 @@ For convenience, this example is directly modified on the basis of [sample.cpp](
    class HtmlShowExample : public AnyPlugin 
    {
    public:
-       void Update(const json&, const SidePluginRepo&) {}
+       void Update(const json&, const json&, const SidePluginRepo&) {}
        std::string ToString(const json& dump_options, const SidePluginRepo&) const 
        {
            return "This is an example of HTML show.";
