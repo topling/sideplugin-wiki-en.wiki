@@ -3,6 +3,9 @@
 In [ToplingDB](https://github.com/topling/toplingdb), CSPP MemTable is implemented as a SidePlugin, to use CSPP MemTable, user code does not need any changes, just json/yaml conf files need changes.
 
 When compiling ToplingDB, this github repo is auto cloned by ToplingDB's Makefile.
+
+For MemTable recovery after a process crash, see [Crash-Safe Recovery](Crash-Safe-Recovery). For the underlying data-structure principles, see [The Isomorphism Between Wait-Free Reads and Crash Safety](Wait-Free-Reads-and-Crash-Safe). Crash-safe recovery and ConvertToSST during Flush/Close are independent features.
+
 ## 1. Configurations
 cspp-memtable is configed as an json/yaml object as decribed in [SidePlugin](https://github.com/topling/sideplugin-wiki-en/wiki), the class name is `cspp`, params:
 
@@ -146,7 +149,7 @@ If convert CSPP MemTable into SST, even if SST and MemTable are referenced at sa
 ### About Crash Safe
 To achive high performance parallel read write, CSPP use Copy On Write, with less developements, we got the feature `Crash Safe`: If the process crashes at any time, the CSPP Trie structure in file mmap is consistent, thus it realized the ACD of ACID.
 
-Now CSPP MemTable does not utilize the feature `Crash Safe`.
+The underlying KV structure's guarantees are not the same as DB-level WriteBatch atomicity. ConvertToSST during normal Flush/Close and crash recovery are independent features; see [Crash-Safe Recovery](Crash-Safe-Recovery) for how the DB reuses leftover MemTable files.
 
 ## 3. memtable_as_log_index
 When DBOptions.`memtable_as_log_index` is true, the ToplingDB frame work provides the support for link MemTable with WAL log, ToplingDB designed and implemented a new WAL format for this purpose, it is completely different with RocksDB WAL format and does not compatible each other. So **memtable_as_log_index** is a field of ImmutableDBOptions, to change `memtable_as_log_index` all WAL should have been Flush-ed(the semantic of ConvertToSST is also Flush).

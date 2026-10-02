@@ -4,6 +4,10 @@
 
 Since Dynamic Patricia Trie has Crash Safe + Parallel nature from the beginning, I renamed it Crash Safe Parallel Patricia(Trie) later.
 
+For how ToplingDB uses CSPP to recover MemTable data after a process crash, see [Crash-Safe Recovery](Crash-Safe-Recovery).
+
+For why the structural invariants that support concurrent reads also support reading after a process crash, see [The Isomorphism Between Wait-Free Reads and Crash Safety](Wait-Free-Reads-and-Crash-Safe).
+
 # Concurrent writing is hard, but even harder is the overall system
 
 When writing the document [Dynamic Patricia Trie](https://github.com/topling/PureOld-TerarkDB/wiki/Dynamic-Patricia-Trie) (the old name of CSPP), it does not have the ability of **concurrent writing**, only the ability of single **writing + concurrent** reading.
