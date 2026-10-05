@@ -209,7 +209,7 @@ ToplingDB MemTables support inexpensive, millisecond-scale ConvertToSST. The cos
 
 ## (10) Expressing these conditions in configuration
 
-The main switch, `DBOptions::memtable_crash_safe_recover`, defaults to `false` and cannot be changed online through `SetDBOptions()`. Every CF that has not been dropped must use CSPP / OSL with `convert_to_sst: kFileMmap`, and configure an SST reader matching the conversion output.
+The main switch, `DBOptions::memtable_crash_safe_recover`, defaults to `false` and cannot be changed online through `SetDBOptions()`. When enabled, every CF that has not been dropped must use CSPP / OSL with `convert_to_sst: kFileMmap`, and configure an SST reader matching the conversion output.
 
 ### 10.1 Configuration example
 
@@ -219,7 +219,7 @@ Add `memtable_crash_safe_recover: true` to `DBOptions.default` in [db_bench_comm
 
 When enabled, Open automatically sets `manual_wal_flush` to `false`, `recycle_log_file_num` to `0`, and `wal_compression` to `kNoCompression`. Writes ignore `disableWAL` and still use the WAL. A read-only Open automatically disables fast recovery and warns that full WAL replay may be slow.
 
-Changing `convert_to_sst` online requires enabling `allow_dangerous_update` when creating the factory. It defaults to `false` and cannot itself be changed online. After a change, inspect the recovery log to confirm whether fast recovery is still used; see [Changing Options Online](Online-Change-Options).
+`convert_to_sst` is fixed when the factory is created and cannot be changed online. Other options that support online updates can still be tuned; see [Changing Options Online](Online-Change-Options).
 
 Changing `memtable_as_log_index` at restart changes the WAL format. When the old format is recognized, recovery and Flush first use that format, then the DB opens with the new configuration. If unresolved transactions exist, complete their commit or rollback with the old configuration first.
 
