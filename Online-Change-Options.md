@@ -23,17 +23,17 @@ Therefore, on the one hand, for the sake of simplicity (the not-so-simple soluti
 Both cfo and dbo are optional fields. Save the above json as a file mdb-cf-opt.txt. We use the curl command to modify the configuration:
 ```sh
 # When using the -d parameter, curl uses the HTTP POST method by default
-curl -d @mdb-cf-opt.txt "http://somehost:port/db/strings?html=0"
+curl -d @mdb-cf-opt.txt "http://somehost:port/db/strings"
 ```
 It can be simply put json body in command line, like this:
 ```sh
-curl -d '{"cfo": {"default": "max_write_buffer_number=5"}}' "http://somehost:port/db/strings?html=0"
+curl -d '{"cfo": {"default": "max_write_buffer_number=5"}}' "http://somehost:port/db/strings"
 ```
 
 ## 1.2. For DB (DB with only one CF), for example:
 Note: This configuration string must be enclosed in **double quotes**, and the corresponding curl command is as follows:
 ```sh
-curl -d '"delayed_write_rate=8M;max_background_compactions=40"' 'http://somehost:port/db/strings?html=0'
+curl -d '"delayed_write_rate=8M;max_background_compactions=40"' 'http://somehost:port/db/strings'
 ```
 Because this string is parsed as json, double quotes can be parsed as json string.
 
@@ -44,13 +44,13 @@ With the current syntax, CFOptions & DBOptions use strings to configure, which a
 
 a. moderate manual compaction
 ```
-curl 'http://somehost:port/db/dbname?html=0&compact=default'
+curl 'http://somehost:port/db/dbname?compact=default'
 ```
 This command has a link on the WebView, which can be triggered by clicking the mouse. It calls the CompactRange function. The disadvantage is that it cannot execute multiple compact jobs concurrently, and the execution is very slow. We have proposed a Feature Request for concurrent execution to upstream RocksDB, but it has not yet been implemented.
 
 b. faster manual compaction
 ```
-curl -d '{"cfo": {"default":"max_bytes_for_level_base=1M"}}' 'http://somehost:port/db/dbname?html=0&indent=2'
+curl -d '{"cfo": {"default":"max_bytes_for_level_base=1M"}}' 'http://somehost:port/db/dbname?indent=2'
 ```
 Changing `max_bytes_for_level_base` to a small value will trigger automatic compaction, and automatic compaction can fully run the concurrency set by `max_background_compaction`. With the support of distributed compact, the full compact can be completed quickly, and the parameter can be changed back after completion.
 
@@ -73,10 +73,10 @@ Modifying the MemTableRepFactory would be of great value to us (ToplingDB) as we
 When modifying online:
 ```sh
 # change to cspp
-curl -d '{"real_fac": "${cspp}"}' "http://somehost:port/memtable_factory/dyna?html=0"
+curl -d '{"real_fac": "${cspp}"}' "http://somehost:port/memtable_factory/dyna"
 
 # change to skiplist
-curl -d '{"real_fac": "${skiplist}"}' "http://somehost:port/memtable_factory/dyna?html=0"
+curl -d '{"real_fac": "${skiplist}"}' "http://somehost:port/memtable_factory/dyna"
 ```
 
 Theoretically, we can also directly modify the code of RocksDB and change the memtable_factory to Mutable, but we did not choose to do this, because such a modification is a "shotgun" modification that requires modification in many places, involves many files, and is very expensive. It may conflict with some subsequent modifications of upstream RocksDB, which is not conducive to our continuous follow-up of upstream RocksDB.
@@ -84,11 +84,11 @@ Theoretically, we can also directly modify the code of RocksDB and change the me
 ## 2.2. Modify DispatcherTableFactory
 [DispatcherTableFactory](https://github.com/topling/rockside/wiki#25-dispatchertable) can modify the TableFactory used by each layer of LSM online, and observe the effect immediately:
 ```sh
-curl -d '{"level_writers":["fast","fast","fast","fast"]}}' "http://somehost:port/table_factory/dispatch?html=0"
+curl -d '{"level_writers":["fast","fast","fast","fast"]}}' "http://somehost:port/table_factory/dispatch"
 ```
 The above command changes the first 4 layers (L0\~L3) of the LSM to `fast`, and the latter L4\~L6 remain unchanged.
 ```sh
-curl -d '{"level_writers":[null,null,null,"fast"]}}' "http://somehost:port/table_factory/dispatch?html=0"
+curl -d '{"level_writers":[null,null,null,"fast"]}}' "http://somehost:port/table_factory/dispatch"
 ```
 This command is equivalent to the previous command, `null` means **skip**, and the original value will not be changed
 
@@ -96,10 +96,10 @@ This command is equivalent to the previous command, `null` means **skip**, and t
 All Topling SSTs do not require BlockCache, but BlockBasedTable does. You can modify the capacity of the Cache, or clear objects that are not in use in the Cache, such as for [lru_cache in the example](https://github.com/topling/rockside/wiki#21-json-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B):
 ### **set capacity**
 ```sh
-curl -d '{"capacity":"8G","strict_capacity":true}}' "http://somehost:port/cache/lru_cache?html=0"
+curl -d '{"capacity":"8G","strict_capacity":true}}' "http://somehost:port/cache/lru_cache"
 ```
 ### **Clear objects that are not in use (reference count is 0)**
 ```sh
 # As long as there is EraseUnRefEntries in the json object, its value is ignored
-curl -d '{"EraseUnRefEntries":1}' "http://somehost:port/cache/lru_cache?html=0"
+curl -d '{"EraseUnRefEntries":1}' "http://somehost:port/cache/lru_cache"
 ```
