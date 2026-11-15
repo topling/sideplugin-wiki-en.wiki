@@ -1,6 +1,6 @@
 # ToplingDB: Crash-Safe and RangeDel
 
-[中文版](https://github.com/topling/rockside/wiki/Range-Delete)
+[中文版](https://github.com/topling/rockside/wiki/Crash-Safe-Range-Delete)
 
 ## Background
 

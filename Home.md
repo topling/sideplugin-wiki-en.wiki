@@ -10,7 +10,7 @@ For the design motivation of ToplingDB SidePlugin, please refer to [Motivation T
 
 [The Isomorphism Between Wait-Free Reads and Crash Safety](Wait-Free-Reads-and-Crash-Safe)
 
-[Crash Safety and Range Delete: one pool, one file](Range-Delete)
+[Crash Safety and Range Delete: one pool, one file](Crash-Safe-Range-Delete)
 
 To migrate existing RocksDB code to ToplingDB, see [Using ToplingDB from Scratch](https://github.com/topling/sideplugin-wiki-en/wiki/101). If you do not want to change any application code, use [Easy Migrate](https://github.com/topling/sideplugin-wiki-en/wiki/Easy-Migrate-Without-Code-Change) by setting `TOPLINGDB_EASY_MIGRATE_CONF`.
 
